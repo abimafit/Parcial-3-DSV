@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Panamá - Venta de Boletos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-ticket-alt"></i>
+                <div>
+                    <h1>Eventos Panamá</h1>
+                    <h2>Sistema de Venta de Boletos - Concierto Estadio Roberto Durán</h2>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Registro de Venta</h3>
+                </div>
+                
+                <form id="venta-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre del Cliente</label>
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="nombre" placeholder="Ingrese el nombre completo" required>
+                        </div>
+                    </div>
+
+                    <div class="ticket-categories">
+                        <div class="category vip">
+                            <div class="category-header">
+                                <span class="category-name">Puestos VIP</span>
+                                <span class="category-price">$50.00</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="vip">Cantidad de Boletos</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-crown"></i>
+                                    <input type="number" id="vip" min="0" value="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category butacas">
+                            <div class="category-header">
+                                <span class="category-name">Puestos Butacas</span>
+                                <span class="category-price">$30.00</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="butacas">Cantidad de Boletos</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-chair"></i>
+                                    <input type="number" id="butacas" min="0" value="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category">
+                            <div class="category-header">
+                                <span class="category-name">Puestos Generales</span>
+                                <span class="category-price">$15.00</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="generales">Cantidad de Boletos</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-users"></i>
+                                    <input type="number" id="generales" min="0" value="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        <i class="fas fa-cash-register"></i> Procesar Venta
+                    </button>
+                </form>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Resumen de Ventas</h3>
+                </div>
+                
+                <div class="section-title">
+                    <div class="ticket-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h4>Totales por Categoría</h4>
+                </div>
+                
+                <div id="resumen-ventas">
+                    <div class="summary-item">
+                        <span class="summary-category">VIP ($50.00)</span>
+                        <span class="summary-value" id="total-vip">0 boletos - $0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-category">Butacas ($30.00)</span>
+                        <span class="summary-value" id="total-butacas">0 boletos - $0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-category">Generales ($15.00)</span>
+                        <span class="summary-value" id="total-generales">0 boletos - $0.00</span>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span class="summary-category">TOTAL GENERAL</span>
+                        <span class="summary-value" id="total-general">0 boletos - $0.00</span>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="stat-vip">0</div>
+                        <div class="stat-label">VIP Vendidos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-butacas">0</div>
+                        <div class="stat-label">Butacas Vendidas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-generales">0</div>
+                        <div class="stat-label">Generales Vendidos</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Desarrollo de Software V (8400) - Universidad Tecnológica de Panamá</p>
+            <p>Ing. Alonso González - 2025</p>
+        </footer>
+
+        <div class="notification" id="notification">
+            <i class="fas fa-check-circle"></i>
+            <span id="notification-text">Venta procesada exitosamente</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
